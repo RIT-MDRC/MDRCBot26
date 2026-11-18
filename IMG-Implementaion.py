@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw
 from adafruit_rgb_display import ili9341
 
 cs_pin = digitalio.DigitalInOut(board.CE0) # will most likely need to change.
-dc_pin = digitalio.DigitalInOut(board) #find it later
-reset_pin = digitalio.DigitalInOut() # find it later
+dc_pin = digitalio.DigitalInOut(board.D25) #find it later
+reset_pin = digitalio.DigitalInOut(board.D24) # find it later
 
 BAUDRATE = 24000000
 
