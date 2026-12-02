@@ -13,7 +13,7 @@ backlight = digitalio.DigitalInOut(board.D27)
 backlight.switch_to_output()
 backlight.value = True
 
-BAUDRATE = 24000000
+BAUDRATE = 8000000
 
 spi = board.SPI()
 
@@ -41,7 +41,7 @@ draw = ImageDraw.Draw(image)
 draw.rectangle((0, 0, width, height), outline=0, fill=(0, 0, 0))
 disp.image(image)
 
-image = Image.open("ritmdrc.jpg")
+image = Image.open("ritmdrc.jpg").convert("RGB")
 
 # Scale the image to the smaller screen dimension
 image_ratio = image.width / image.height
@@ -60,6 +60,8 @@ y = scaled_height // 2 - height // 2
 image = image.crop((x, y, x + width, y + height))
 
 # Display image.
+r, g, b = image.split()
+image = Image.merge("RGB", (b, g, r))
 disp.image(image)
 PINOUTS = {
     ""
