@@ -8,6 +8,11 @@ cs_pin = digitalio.DigitalInOut(board.CE0)
 dc_pin = digitalio.DigitalInOut(board.D25)
 reset_pin = digitalio.DigitalInOut(board.D24)
 
+# Turn on the Backlight
+backlight = digitalio.DigitalInOut(board.D27)
+backlight.switch_to_output()
+backlight.value = True
+
 BAUDRATE = 24000000
 
 spi = board.SPI()
