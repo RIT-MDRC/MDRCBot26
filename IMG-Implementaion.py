@@ -1,8 +1,7 @@
 import board
 import digitalio
 from PIL import Image, ImageDraw
-
-from adafruit_rgb_display import ili9341
+from st7796s import ST7796S
 
 cs_pin = digitalio.DigitalInOut(board.CE0)
 dc_pin = digitalio.DigitalInOut(board.D25)
@@ -13,11 +12,13 @@ backlight = digitalio.DigitalInOut(board.D27)
 backlight.switch_to_output()
 backlight.value = True
 
+
+
 BAUDRATE = 24000000
 
 spi = board.SPI()
 
-disp = ili9341.ILI9341(
+disp = ST7796S(
     spi,
     rotation=180,
     cs=cs_pin,
@@ -44,29 +45,17 @@ draw.rectangle((0, 0, width, height), outline=0, fill=(0, 0, 0))
 disp.image(image)
 
 image = Image.open("ritmdrc.jpg").convert("RGB")
+image.thumbnail((width, height), Image.BICUBIC)
 
-# Scale the image to the smaller screen dimension
-image_ratio = image.width / image.height
-screen_ratio = width / height
-if screen_ratio < image_ratio:
-    scaled_width = image.width * height // image.height
-    scaled_height = height #
-else:
-    scaled_width = width
-    scaled_height = image.height * width // image.width
-image = image.resize((scaled_width, scaled_height), Image.BICUBIC)
+canvas = Image.new("RGB", (width, height), (0, 0, 0))
+paste_x = (width - image.width) // 2
+paste_y = (height - image.height) // 2
+canvas.paste(image, (paste_x, paste_y))
 
-# Crop and center the image
-x = scaled_width // 2 - width // 2
-y = scaled_height // 2 - height // 2
-image = image.crop((x, y, x + width, y + height))
+# Keep the R/B swap if reds and blues are inverted; remove these 2 lines if colors look swapped
+r, g, b = canvas.split()
+canvas = Image.merge("RGB", (b, g, r))
 
-# Display image.
-r, g, b = image.split()
-image = Image.merge("RGB", (b, g, r))
-disp.image(image)
-PINOUTS = {
-    ""
-}
-
+disp.image(canvas)
 print("Done")
+
