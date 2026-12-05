@@ -41,7 +41,7 @@ draw = ImageDraw.Draw(image)
 draw.rectangle((0, 0, width, height), outline=0, fill=(0, 0, 0))
 disp.image(image)
 
-image = Image.open("ritmdrc.jpg").convert("RGB")
+image = Image.open("blue.jpg").convert("RGB")
 
 # Scale the image to the smaller screen dimension
 image_ratio = image.width / image.height
