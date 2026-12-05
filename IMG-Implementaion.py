@@ -52,9 +52,7 @@ paste_x = (width - image.width) // 2
 paste_y = (height - image.height) // 2
 canvas.paste(image, (paste_x, paste_y))
 
-# Keep the R/B swap if reds and blues are inverted; remove these 2 lines if colors look swapped
-r, g, b = canvas.split()
-canvas = Image.merge("RGB", (b, g, r))
+
 
 disp.image(canvas)
 print("Done")
