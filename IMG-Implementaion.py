@@ -55,7 +55,7 @@ canvas.paste(image, (paste_x, paste_y))
 # Display image.
 r, g, b = image.split()
 image = Image.merge("RGB", (b, g, r))
-disp.image(image)
+disp.image(canvas)
 PINOUTS = {
     ""
 }
