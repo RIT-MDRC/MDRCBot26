@@ -13,7 +13,7 @@ backlight = digitalio.DigitalInOut(board.D27)
 backlight.switch_to_output()
 backlight.value = True
 
-BAUDRATE = 8000000
+BAUDRATE = 24000000
 
 spi = board.SPI()
 
