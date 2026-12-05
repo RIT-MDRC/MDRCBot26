@@ -19,7 +19,7 @@ spi = board.SPI()
 
 disp = ili9341.ILI9341(
     spi,
-    rotation=90,
+    rotation=180,
     cs=cs_pin,
     dc=dc_pin,
     rst=reset_pin,
