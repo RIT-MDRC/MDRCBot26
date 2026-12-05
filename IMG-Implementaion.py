@@ -52,8 +52,6 @@ paste_x = (width - image.width) // 2
 paste_y = (height - image.height) // 2
 canvas.paste(image, (paste_x, paste_y))
 
-disp.image(canvas)
-
 # Display image.
 r, g, b = image.split()
 image = Image.merge("RGB", (b, g, r))
