@@ -20,7 +20,7 @@ spi = board.SPI()
 
 disp = ST7796S(
     spi,
-    rotation=180,
+    rotation=90,
     cs=cs_pin,
     dc=dc_pin,
     rst=reset_pin,
