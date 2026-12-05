@@ -19,19 +19,21 @@ spi = board.SPI()
 
 disp = ili9341.ILI9341(
     spi,
-    rotation=180,
+    rotation=90,
     cs=cs_pin,
     dc=dc_pin,
     rst=reset_pin,
+    width=320,
+    height=480,
     baudrate=BAUDRATE,
 )
 
 if disp.rotation % 180 == 90:
-    height = 320
-    width= 480
+    height = disp.width
+    width= disp.height
 else:
-    width = 480
-    height = 320
+    width = disp.width
+    height = disp.height
 image = Image.new("RGB", (width, height))
 
 # Get drawing object to draw on image.
@@ -41,7 +43,7 @@ draw = ImageDraw.Draw(image)
 draw.rectangle((0, 0, width, height), outline=0, fill=(0, 0, 0))
 disp.image(image)
 
-image = Image.open("ritmdrc.jpg").convert("RGB")
+image = Image.open("baloon.jpg").convert("RGB")
 
 # Scale the image to the smaller screen dimension
 image_ratio = image.width / image.height
