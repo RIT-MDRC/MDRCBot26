@@ -19,7 +19,7 @@ spi = board.SPI()
 
 disp = ili9341.ILI9341(
     spi,
-    rotation=90,
+    rotation=180,
     cs=cs_pin,
     dc=dc_pin,
     rst=reset_pin,
@@ -27,11 +27,11 @@ disp = ili9341.ILI9341(
 )
 
 if disp.rotation % 180 == 90:
-    height = disp.width
-    width= disp.height
+    height = 320
+    width= 480
 else:
-    width = disp.width
-    height = disp.height
+    width = 480
+    height = 320
 image = Image.new("RGB", (width, height))
 
 # Get drawing object to draw on image.
