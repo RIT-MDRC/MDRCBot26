@@ -30,7 +30,7 @@ if disp.rotation % 180 == 90:
     height = disp.width
     width= disp.height
 else:
-    width = disp.width *2
+    width = disp.width
     height = disp.height
 image = Image.new("RGB", (width, height))
 
