@@ -27,11 +27,11 @@ disp = ili9341.ILI9341(
 )
 
 if disp.rotation % 180 == 90:
-    height = disp.width
-    width= disp.height
-else:
-    width = disp.width
     height = disp.height
+    width= disp.width
+else:
+    width = disp.height
+    height = disp.width
 image = Image.new("RGB", (width, height))
 
 # Get drawing object to draw on image.
@@ -48,7 +48,7 @@ image_ratio = image.width / image.height
 screen_ratio = width / height
 if screen_ratio < image_ratio:
     scaled_width = image.width * height // image.height
-    scaled_height = height
+    scaled_height = height #
 else:
     scaled_width = width
     scaled_height = image.height * width // image.width
